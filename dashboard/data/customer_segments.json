@@ -1,0 +1,177 @@
+{
+  "filterOptions": {
+    "jobs": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "months": [
+      "apr",
+      "aug",
+      "dec",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "contacts": [
+      "cellular",
+      "telephone"
+    ],
+    "educations": [
+      "basic.4y",
+      "basic.6y",
+      "basic.9y",
+      "high.school",
+      "illiterate",
+      "professional.course",
+      "university.degree",
+      "unknown"
+    ],
+    "maritals": [
+      "divorced",
+      "married",
+      "single",
+      "unknown"
+    ],
+    "priorities": [
+      "High",
+      "Medium",
+      "Low"
+    ]
+  },
+  "jobRates": {
+    "labels": [
+      "student",
+      "retired",
+      "unemployed",
+      "admin.",
+      "management",
+      "unknown",
+      "technician",
+      "self-employed",
+      "housemaid",
+      "entrepreneur",
+      "services",
+      "blue-collar"
+    ],
+    "values": [
+      31.43,
+      25.26,
+      14.2,
+      12.97,
+      11.22,
+      11.21,
+      10.83,
+      10.49,
+      10.0,
+      8.52,
+      8.14,
+      6.9
+    ]
+  },
+  "monthRates": {
+    "labels": [
+      "mar",
+      "dec",
+      "sep",
+      "oct",
+      "apr",
+      "aug",
+      "jun",
+      "nov",
+      "jul",
+      "may"
+    ],
+    "values": [
+      50.55,
+      48.9,
+      44.91,
+      43.93,
+      20.49,
+      10.61,
+      10.51,
+      10.15,
+      9.04,
+      6.44
+    ]
+  },
+  "contactRates": {
+    "labels": [
+      "cellular",
+      "telephone"
+    ],
+    "values": [
+      14.74,
+      5.23
+    ]
+  },
+  "previousOutcomeRates": {
+    "labels": [
+      "success",
+      "failure",
+      "nonexistent"
+    ],
+    "values": [
+      65.11,
+      14.23,
+      8.83
+    ]
+  },
+  "ageDistribution": {
+    "labels": [
+      "18-25",
+      "26-35",
+      "36-45",
+      "46-55",
+      "56-65",
+      "65+"
+    ],
+    "values": [
+      1660,
+      14844,
+      12839,
+      8247,
+      2963,
+      618
+    ]
+  },
+  "campaignContacts": {
+    "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "values": [
+      17634,
+      10568,
+      5340,
+      2650,
+      1599,
+      979,
+      629,
+      400,
+      283,
+      1094
+    ]
+  }
+}

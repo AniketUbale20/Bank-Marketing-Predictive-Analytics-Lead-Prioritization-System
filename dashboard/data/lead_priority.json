@@ -1,0 +1,25 @@
+{
+  "segments": [
+    {
+      "name": "High",
+      "count": 4118,
+      "historicalRatePct": 62.77
+    },
+    {
+      "name": "Medium",
+      "count": 9882,
+      "historicalRatePct": 14.28
+    },
+    {
+      "name": "Low",
+      "count": 27176,
+      "historicalRatePct": 2.37
+    }
+  ],
+  "explanation": "Thresholds were derived from the actual score distribution: the High threshold is 0.7241 and the Medium threshold is 0.3522.",
+  "recommendations": [
+    "Prioritize High and Medium leads first for outbound calling capacity.",
+    "Treat historical rate differences as evidence for campaign experiments rather than guaranteed outcomes.",
+    "Use the model score as an input to routing while preserving human review and operational constraints."
+  ]
+}

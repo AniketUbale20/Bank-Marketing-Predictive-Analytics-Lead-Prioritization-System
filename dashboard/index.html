@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Marketing Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Predictive Analytics • Lead Prioritization • Campaign Intelligence</p>
+          <h1>Bank Marketing Intelligence</h1>
+          <h2>& Term Deposit Subscription Prediction System</h2>
+          <p class="hero-copy">
+            A reproducible, evidence-based dashboard that translates the latest verified model outputs into
+            executive insight and campaign guidance.
+          </p>
+        </div>
+        <nav class="nav-pill">
+          <a href="#overview">Overview</a>
+          <a href="#customer-intelligence">Customer Intelligence</a>
+          <a href="#model-performance">Model Performance</a>
+          <a href="#lead-priority">Lead Prioritization</a>
+          <a href="#methodology">Methodology</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="overview" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Executive Overview</p>
+              <h3>Current performance snapshot</h3>
+            </div>
+          </div>
+          <div id="kpi-grid" class="kpi-grid"></div>
+          <div class="grid two-up">
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Target distribution</h4>
+                <span class="muted">Historical labels</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="targetDistributionChart"></canvas>
+              </div>
+            </div>
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Model comparison</h4>
+                <span class="muted">ROC-AUC and PR-AUC</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="modelComparisonChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid two-up">
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Lead priority distribution</h4>
+                <span class="muted">Historical segmentation</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="priorityDistributionChart"></canvas>
+              </div>
+            </div>
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Historical observed subscription rate</h4>
+                <span class="muted">By priority segment</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="priorityRateChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="card insight-card">
+            <h4>Executive insight</h4>
+            <p id="executiveInsight"></p>
+          </div>
+        </section>
+
+        <section id="customer-intelligence" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Customer & Campaign Intelligence</p>
+              <h3>Historical signal patterns</h3>
+            </div>
+          </div>
+          <div class="filters card">
+            <div class="filter-group">
+              <label for="jobFilter">Job</label>
+              <select id="jobFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label for="monthFilter">Month</label>
+              <select id="monthFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label for="contactFilter">Contact Type</label>
+              <select id="contactFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label for="educationFilter">Education</label>
+              <select id="educationFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label for="maritalFilter">Marital Status</label>
+              <select id="maritalFilter"></select>
+            </div>
+            <div class="filter-group">
+              <label for="priorityFilter">Lead Priority</label>
+              <select id="priorityFilter"></select>
+            </div>
+          </div>
+          <div class="grid two-up">
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Subscription rate by job</h4>
+                <span class="muted">Observed historical rate</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="jobChart"></canvas>
+              </div>
+            </div>
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Subscription rate by month</h4>
+                <span class="muted">Observed historical rate</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="monthChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid two-up">
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Subscription rate by contact type</h4>
+                <span class="muted">Observed historical rate</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="contactChart"></canvas>
+              </div>
+            </div>
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Subscription rate by previous campaign outcome</h4>
+                <span class="muted">Observed historical rate</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="previousOutcomeChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="grid two-up">
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Age distribution</h4>
+                <span class="muted">Observed record volume</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="ageChart"></canvas>
+              </div>
+            </div>
+            <div class="card card-chart">
+              <div class="card-title-row">
+                <h4>Campaign contacts vs subscription</h4>
+                <span class="muted">Observed historical rate</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="campaignChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="model-performance" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Model Performance & Explainability</p>
+              <h3>Production evaluation</h3>
+            </div>
+          </div>
+          <div id="modelMetricGrid" class="kpi-grid"></div>
+          <div class="card card-chart">
+            <div class="card-title-row">
+              <h4>Confusion matrix</h4>
+              <span class="muted">Random Forest on the held-out test set</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="confusionChart"></canvas>
+            </div>
+          </div>
+          <div class="card card-chart">
+            <div class="card-title-row">
+              <h4>Top feature importances</h4>
+              <span class="muted">Random Forest</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="featureImportanceChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Why duration was excluded</h4>
+            <p>
+              Diagnostic leakage demonstration only — duration is not used in production predictions.
+              The benchmark model with duration achieved a ROC-AUC of approximately 0.9402 and an F1 of 0.6009,
+              while the production model without duration achieved 0.8155 ROC-AUC and 0.5117 F1.
+              Because duration is only known after the call has completed, using it for pre-call prioritization
+              would introduce target leakage and inflate performance estimates.
+            </p>
+          </div>
+        </section>
+
+        <section id="lead-priority" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Lead Prioritization & Business Actions</p>
+              <h3>How the model segments the prospect pool</h3>
+            </div>
+          </div>
+          <div id="leadPriorityCards" class="kpi-grid"></div>
+          <div class="card">
+            <h4>Threshold explanation</h4>
+            <p id="thresholdExplanation"></p>
+          </div>
+          <div class="card">
+            <h4>Evidence-backed recommendations</h4>
+            <ul id="recommendationList"></ul>
+          </div>
+        </section>
+
+        <section id="methodology" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Data Credibility & Methodology</p>
+              <h3>Reproducible workflow</h3>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Official source</h4>
+            <p id="validationSummary"></p>
+          </div>
+          <div class="card">
+            <h4>Methodology flow</h4>
+            <ol class="timeline">
+              <li>Official UCI data</li>
+              <li>Validation</li>
+              <li>Cleaning</li>
+              <li>EDA</li>
+              <li>Feature engineering</li>
+              <li>Leakage prevention</li>
+              <li>Model training</li>
+              <li>Evaluation</li>
+              <li>Lead scoring</li>
+              <li>Business insights</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h4>Validation results</h4>
+            <ul id="validationList"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/charts.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

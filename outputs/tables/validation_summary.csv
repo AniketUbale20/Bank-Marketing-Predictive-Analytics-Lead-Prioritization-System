@@ -1,0 +1,18 @@
+check,value
+file_md5,f6cb2c1256ffe2836b36df321f46e92c
+n_rows,41188
+n_cols,21
+rows_match_uci_doc,True
+cols_match_uci_doc,True
+target_column_present,True
+target_values,"[""no"", ""yes""]"
+target_values_match_doc,True
+target_count_no,36548
+target_count_yes,4640
+target_pct_yes,11.265
+n_duplicate_rows,12
+n_missing_values_nan,0
+n_unique_job_categories,12
+job_categories_match_doc,True
+duration_column_present,True
+columns,"[""age"", ""job"", ""marital"", ""education"", ""default"", ""housing"", ""loan"", ""contact"", ""month"", ""day_of_week"", ""duration"", ""campaign"", ""pdays"", ""previous"", ""poutcome"", ""emp.var.rate"", ""cons.price.idx"", ""cons.conf.idx"", ""euribor3m"", ""nr.employed"", ""y""]"

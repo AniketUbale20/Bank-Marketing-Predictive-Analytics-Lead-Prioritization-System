@@ -1,0 +1,36 @@
+{
+  "random_state": 42,
+  "train_rows": 32940,
+  "test_rows": 8236,
+  "target_rate_train_pct": 11.266,
+  "target_rate_test_pct": 11.268,
+  "models_trained": [
+    "Logistic_Regression",
+    "Random_Forest",
+    "XGBoost"
+  ],
+  "best_model": "Random_Forest",
+  "leakage_analysis": {
+    "duration_correlation_with_target": 0.4053,
+    "benchmark_model_WITH_duration_roc_auc": 0.9402,
+    "benchmark_model_WITH_duration_f1": 0.6009,
+    "conclusion": "duration is only known after a call completes and is therefore excluded from the production model, which is restricted to pre-call information only."
+  },
+  "lead_priority_thresholds": {
+    "high_threshold_quantile": 0.9,
+    "high_threshold_probability": 0.7241,
+    "medium_threshold_quantile": 0.66,
+    "medium_threshold_probability": 0.3522,
+    "priority_counts": {
+      "Low": 27176,
+      "Medium": 9882,
+      "High": 4118
+    },
+    "actual_subscription_rate_by_priority_pct": {
+      "High": 62.77,
+      "Low": 2.37,
+      "Medium": 14.28
+    }
+  },
+  "xgboost_available": true
+}

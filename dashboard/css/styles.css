@@ -1,0 +1,580 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg-deep: #040913;
+  --panel: rgba(13, 23, 38, 0.96);
+  --panel-2: rgba(16, 29, 48, 0.98);
+  --text: #f5f7ff;
+  --muted: #8da0c1;
+  --accent: #34b6ff;
+  --accent-2: #4bf2d7;
+  --border: rgba(255, 255, 255, 0.09);
+  --shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at top, #12314b 0%, var(--bg) 52%, var(--bg-deep) 100%);
+  color: var(--text);
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.app-shell {
+  width: min(96%, 1600px);
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+/* =====================================================
+   HERO / HEADER
+===================================================== */
+
+.hero {
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(13, 23, 38, 0.98),
+      rgba(9, 18, 31, 0.98)
+    );
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 22px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+  backdrop-filter: blur(16px);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.hero h1,
+.hero h2 {
+  margin: 0;
+}
+
+.hero h1 {
+  font-size: clamp(1.65rem, 2.2vw, 2.35rem);
+  line-height: 1.08;
+}
+
+.hero h2 {
+  margin-top: 4px;
+  font-size: clamp(1rem, 1.35vw, 1.4rem);
+  color: #8bcfef;
+}
+
+.hero-copy {
+  max-width: 720px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.9rem;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav-pill {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nav-pill a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--text);
+  text-decoration: none;
+
+  padding: 8px 12px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--border);
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-pill a:hover {
+  transform: translateY(-1px);
+  border-color: rgba(75, 242, 215, 0.45);
+  background: rgba(75, 242, 215, 0.08);
+}
+
+.nav-pill a.active {
+  color: #04101b;
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  box-shadow: 0 6px 20px rgba(75, 242, 215, 0.18);
+}
+
+/* =====================================================
+   DASHBOARD PAGE SYSTEM
+===================================================== */
+
+main {
+  min-height: 600px;
+}
+
+.section {
+  display: none;
+  margin-top: 22px;
+}
+
+.section.active {
+  display: block;
+  animation: dashboardPageFade 0.25s ease;
+}
+
+@keyframes dashboardPageFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+/* =====================================================
+   KPI CARDS
+===================================================== */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kpi {
+  position: relative;
+  min-height: 92px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(16, 29, 48, 0.98),
+      rgba(10, 20, 35, 0.98)
+    );
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 182, 255, 0.35);
+}
+
+.kpi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--accent),
+      transparent
+    );
+
+  opacity: 0.7;
+}
+
+.kpi .label {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.kpi .value {
+  margin-top: 7px;
+  font-size: 1.4rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.grid {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+.two-up {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 23, 38, 0.97),
+      rgba(9, 18, 31, 0.97)
+    );
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    var(--shadow);
+}
+
+.card + .card {
+  margin-top: 14px;
+}
+
+.grid .card + .card {
+  margin-top: 0;
+}
+
+.card-chart {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.card-title-row h4,
+.card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.card > h4 {
+  margin-bottom: 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   CHART CONTAINERS
+===================================================== */
+
+.chart-container {
+  position: relative;
+
+  width: 100%;
+  height: 285px;
+  min-height: 285px;
+  max-height: 285px;
+
+  overflow: hidden;
+  flex: 0 0 285px;
+}
+
+.chart-container canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 285px !important;
+}
+
+/* Model page wider charts */
+
+#model-performance .card-chart {
+  margin-bottom: 14px;
+}
+
+#model-performance .chart-container {
+  height: 300px;
+  min-height: 300px;
+  max-height: 300px;
+  flex-basis: 300px;
+}
+
+/* =====================================================
+   INSIGHT / TEXT
+===================================================== */
+
+.insight-card {
+  border-left: 3px solid var(--accent-2);
+}
+
+.insight-card p,
+.card p,
+.card li {
+  color: #d7e3f4;
+  line-height: 1.6;
+  font-size: 0.88rem;
+}
+
+.card p {
+  margin-bottom: 0;
+}
+
+.card ul,
+.card ol {
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   FILTERS
+===================================================== */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+select {
+  width: 100%;
+
+  background: var(--panel-2);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  padding: 9px 10px;
+
+  font-family: inherit;
+  font-size: 0.8rem;
+
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(52, 182, 255, 0.1);
+}
+
+/* =====================================================
+   METHODOLOGY
+===================================================== */
+
+.timeline {
+  padding-left: 22px;
+  margin-top: 8px;
+}
+
+.timeline li {
+  margin-bottom: 5px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1180px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-pill {
+    justify-content: flex-start;
+  }
+
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .hero {
+    position: relative;
+    top: auto;
+  }
+
+  .two-up {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-container,
+  #model-performance .chart-container {
+    height: 280px;
+    min-height: 280px;
+    max-height: 280px;
+    flex-basis: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 10px;
+  }
+
+  .hero {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.55rem;
+  }
+
+  .hero h2 {
+    font-size: 1rem;
+  }
+
+  .hero-copy {
+    font-size: 0.82rem;
+  }
+
+  .nav-pill {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-pill a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .card-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .muted {
+    white-space: normal;
+  }
+
+  .chart-container,
+  #model-performance .chart-container {
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+    flex-basis: 260px;
+  }
+}

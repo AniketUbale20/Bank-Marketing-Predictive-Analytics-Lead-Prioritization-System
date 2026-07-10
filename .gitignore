@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large/generated artifacts (regenerable via run_pipeline.py) - comment out any you want to keep tracked
+# models/*.joblib
+# data/processed/*.csv
+# data/predictions/*.csv
+
+# IDE
+.vscode/
+.idea/

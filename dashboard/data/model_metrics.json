@@ -1,0 +1,32 @@
+{
+  "bestModel": "Random_Forest",
+  "models": [
+    {
+      "name": "Logistic_Regression",
+      "accuracy": 0.8311,
+      "precision": 0.361,
+      "recall": 0.6476,
+      "f1": 0.4636,
+      "roc_auc": 0.8007,
+      "pr_auc": 0.4459
+    },
+    {
+      "name": "Random_Forest",
+      "accuracy": 0.8638,
+      "precision": 0.4292,
+      "recall": 0.6336,
+      "f1": 0.5117,
+      "roc_auc": 0.8155,
+      "pr_auc": 0.4834
+    },
+    {
+      "name": "XGBoost",
+      "accuracy": 0.8485,
+      "precision": 0.3933,
+      "recall": 0.6358,
+      "f1": 0.486,
+      "roc_auc": 0.801,
+      "pr_auc": 0.4675
+    }
+  ]
+}

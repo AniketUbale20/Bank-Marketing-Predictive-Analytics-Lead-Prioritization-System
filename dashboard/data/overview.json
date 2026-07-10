@@ -1,0 +1,50 @@
+{
+  "kpis": {
+    "rawRecords": 41188,
+    "cleanedRecords": 41176,
+    "subscriptionRatePct": 11.27,
+    "bestModel": "Random Forest",
+    "rocAuc": 81.55,
+    "prAuc": 48.34,
+    "highPriorityLeads": 4118
+  },
+  "targetDistribution": {
+    "no": 36537,
+    "yes": 4639
+  },
+  "modelComparison": [
+    {
+      "name": "Logistic Regression",
+      "rocAuc": 0.801,
+      "prAuc": 0.446
+    },
+    {
+      "name": "Random Forest",
+      "rocAuc": 0.816,
+      "prAuc": 0.483
+    },
+    {
+      "name": "XGBoost",
+      "rocAuc": 0.801,
+      "prAuc": 0.467
+    }
+  ],
+  "priorityDistribution": [
+    {
+      "name": "High",
+      "count": 4118,
+      "historicalRatePct": 62.77
+    },
+    {
+      "name": "Medium",
+      "count": 9882,
+      "historicalRatePct": 14.28
+    },
+    {
+      "name": "Low",
+      "count": 27176,
+      "historicalRatePct": 2.37
+    }
+  ],
+  "executiveInsight": "The Random Forest production model separates historical subscription outcomes meaningfully, with the High-priority segment showing an observed subscription rate of 62.77% compared with 2.37% for Low-priority leads. This supports targeted call-center prioritization while keeping the result clearly framed as historical evidence rather than a guarantee."
+}

@@ -1,0 +1,15 @@
+{
+  "source": "UCI Machine Learning Repository",
+  "dataset": "Bank Marketing",
+  "doi": "10.24432/C5K306",
+  "rows": 41188,
+  "columns": 21,
+  "validTargetValues": "no, yes",
+  "duplicates": 12,
+  "missingValues": 0,
+  "schemaVerification": "validated against the documented UCI schema",
+  "confusionMatrix": {
+    "actual_no": 6526,
+    "actual_yes": 928
+  }
+}

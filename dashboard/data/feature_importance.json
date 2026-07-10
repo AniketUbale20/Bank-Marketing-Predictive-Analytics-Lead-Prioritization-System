@@ -1,0 +1,42 @@
+[
+  {
+    "feature": "num__euribor3m",
+    "importance": 0.127268
+  },
+  {
+    "feature": "num__nr_employed",
+    "importance": 0.125843
+  },
+  {
+    "feature": "num__economic_stress_index",
+    "importance": 0.116845
+  },
+  {
+    "feature": "num__emp_var_rate",
+    "importance": 0.0841
+  },
+  {
+    "feature": "num__cons_conf_idx",
+    "importance": 0.049816
+  },
+  {
+    "feature": "num__age",
+    "importance": 0.037817
+  },
+  {
+    "feature": "num__cons_price_idx",
+    "importance": 0.035812
+  },
+  {
+    "feature": "num__pdays_capped",
+    "importance": 0.031854
+  },
+  {
+    "feature": "num__had_previous_success",
+    "importance": 0.028206
+  },
+  {
+    "feature": "num__was_contacted_before",
+    "importance": 0.026316
+  }
+]
