@@ -52,7 +52,7 @@ def main():
     flat = {k: (v if not isinstance(v, list) else json.dumps(v)) for k, v in checks.items()}
     pd.DataFrame([flat]).T.reset_index().rename(columns={"index": "check", 0: "value"}).to_csv(OUT_TABLE, index=False)
 
-    # write markdown report
+    # write markdown report 
     lines = []
     lines.append("# Data Validation Report\n")
     lines.append("Source file: `data/raw/bank-additional-full.csv` (unmodified, as downloaded)\n")
